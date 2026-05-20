@@ -4,6 +4,8 @@ An [MCP](https://modelcontextprotocol.io/) server that gives Claude read-only ac
 
 It doesn't track anything itself — it just reads what Windows, Chrome, and Claude Code already store. No background process, no extra apps to install.
 
+![demo](docs/demo.png)
+
 ## What it does
 
 Ask Claude:
@@ -84,15 +86,32 @@ daily-summarizer-mcp/
 ├── LICENSE
 ├── pyproject.toml
 ├── .gitignore
+├── docs/
+│   └── demo.png              ← README screenshot
+├── tests/
+│   └── test_filters.py       ← 19 tests pinning the filter contract
 └── src/summarizer/
     ├── server.py             ← FastMCP entry point, 5 tools
     ├── util.py               ← today() window helper
+    ├── filters.py            ← work / leisure / poker-bot classifier
     └── sources/
         ├── powershell.py
         ├── browser.py
         ├── claude_code.py
         └── recent_files.py
 ```
+
+## Development
+
+```powershell
+pip install -e .
+pip install pytest
+python -m pytest tests/ -v
+```
+
+The filter classification rules are pinned by `tests/test_filters.py` — if
+you tune the keyword lists in `summarizer/filters.py`, run the tests and
+update any assertions that intentionally flip.
 
 ## License
 
