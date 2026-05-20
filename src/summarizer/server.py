@@ -16,9 +16,14 @@ def get_terminal_commands(limit: int = 200) -> dict:
 
 
 @mcp.tool()
-def get_browser_activity(limit: int = 200) -> dict:
-    """Return today's Chrome browsing history (URLs and page titles)."""
-    return chrome_history_today(limit=limit)
+def get_browser_activity(limit: int = 200, work_only: bool = True) -> dict:
+    """Return today's Chrome browsing history (URLs and page titles).
+
+    When `work_only` is True (default), obvious leisure visits (poker game
+    sites, golf/sports, non-work YouTube, social media) are filtered out.
+    Poker bot research (Tesseract, OpenCV, screen capture, etc.) is kept.
+    """
+    return chrome_history_today(limit=limit, work_only=work_only)
 
 
 @mcp.tool()
@@ -28,19 +33,28 @@ def get_claude_code_sessions() -> dict:
 
 
 @mcp.tool()
-def get_recent_files(limit: int = 100) -> dict:
-    """Return files opened or modified today, as recorded in Windows Recent Items."""
-    return recent_files_today(limit=limit)
+def get_recent_files(limit: int = 100, work_only: bool = True) -> dict:
+    """Return files opened or modified today, as recorded in Windows Recent Items.
+
+    When `work_only` is True (default), filenames matching leisure patterns
+    (golf, poker game sites, etc.) are filtered out.
+    """
+    return recent_files_today(limit=limit, work_only=work_only)
 
 
 @mcp.tool()
-def get_everything_today() -> dict:
-    """Return a single payload combining all four sources for a daily summary."""
+def get_everything_today(work_only: bool = True) -> dict:
+    """Return a single payload combining all four sources for a daily summary.
+
+    By default, leisure activity (golf, non-work YouTube, poker game sites) is
+    filtered from browser and recent-files results. Poker bot dev work is kept.
+    Pass `work_only=False` to get the unfiltered view.
+    """
     return {
         "terminal": recent_commands(limit=200),
-        "browser": chrome_history_today(limit=200),
+        "browser": chrome_history_today(limit=200, work_only=work_only),
         "claude_code": claude_code_sessions_today(),
-        "recent_files": recent_files_today(limit=100),
+        "recent_files": recent_files_today(limit=100, work_only=work_only),
     }
 
 
