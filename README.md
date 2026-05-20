@@ -4,7 +4,7 @@ An [MCP](https://modelcontextprotocol.io/) server that gives Claude read-only ac
 
 It doesn't track anything itself — it just reads what Windows, Chrome, and Claude Code already store. No background process, no extra apps to install.
 
-![demo](docs/demo.png)
+
 
 ## What it does
 
